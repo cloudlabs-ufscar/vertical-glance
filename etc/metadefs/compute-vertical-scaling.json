@@ -1,0 +1,30 @@
+{
+    "namespace": "OS::Compute::VerticalScaling",
+    "display_name": "Vertical scaling (live vCPUs)",
+    "description": "Maximum number of vCPUs an instance can have live, without reboot (vCPU hotplug). The minimum is the flavor vcpus: the instance boots with it and can grow up to this maximum with the setVcpus server action (compute API microversion 2.105). On a flavor (hw:vcpus_max) it must be greater than the flavor vcpus. On an image (hw_vcpus_max) it can only lower the flavor maximum, e.g. set it to the flavor vcpus for an OS without CPU hotplug. Not compatible with CPU pinning, realtime or more than one NUMA node.",
+    "visibility": "public",
+    "protected": true,
+    "resource_type_associations": [
+        {
+            "name": "OS::Nova::Flavor",
+            "prefix": "hw:"
+        },
+        {
+            "name": "OS::Glance::Image",
+            "prefix": "hw_"
+        },
+        {
+            "name": "OS::Cinder::Volume",
+            "prefix": "hw_",
+            "properties_target": "image"
+        }
+    ],
+    "properties": {
+        "vcpus_max": {
+            "title": "Maximum vCPUs (live)",
+            "description": "Ceiling of vCPUs the instance can have without reboot. On a flavor it must be greater than the flavor vcpus (the minimum, used at boot).",
+            "type": "integer",
+            "minimum": 1
+        }
+    }
+}

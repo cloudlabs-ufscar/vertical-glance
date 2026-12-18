@@ -1,0 +1,24 @@
+{
+    "namespace": "OS::Compute::VerticalScalingPlacement",
+    "display_name": "Vertical scaling: Placement strategy",
+    "description": "How Placement accounts the VCPU of instances of a vertical flavor (one with hw:vcpus_max). 'current' allocates the vCPUs the instance has now and follows every live change: capacity is claimed before growing (the change fails with HTTP 409 if the host is full) and released after shrinking. 'max' allocates hw:vcpus_max for the whole life of the instance, so growing never fails for capacity but nothing is gained in density. When unset, nova.conf [compute] vcpus_placement_strategy applies (default 'current').",
+    "visibility": "public",
+    "protected": true,
+    "resource_type_associations": [
+        {
+            "name": "OS::Nova::Flavor",
+            "prefix": "hw:"
+        }
+    ],
+    "properties": {
+        "vcpus_placement": {
+            "title": "VCPU allocation strategy",
+            "description": "'current': allocate the current vCPUs (density). 'max': allocate the maximum (no capacity failures when growing).",
+            "type": "string",
+            "enum": [
+                "current",
+                "max"
+            ]
+        }
+    }
+}
